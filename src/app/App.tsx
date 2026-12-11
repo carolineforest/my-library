@@ -19,6 +19,7 @@ import { StatsScreen } from '../features/stats/StatsScreen';
 import { SettingsScreen } from '../features/settings/SettingsScreen';
 import { PersonScreen } from '../features/loans/PersonScreen';
 import { ReadingLogScreen } from '../features/readingLog/ReadingLogScreen';
+import { InsightsScreen } from '../features/stats/InsightsScreen';
 import { parseList } from '../data/models';
 
 let lastTab: TabId = 'library';
@@ -76,7 +77,7 @@ export function App() {
       break;
     case 'stats':
       lastTab = 'stats';
-      screen = id === 'log' ? <ReadingLogScreen /> : <StatsScreen />;
+      screen = id === 'log' ? <ReadingLogScreen /> : id === 'insights' ? <InsightsScreen /> : <StatsScreen />;
       break;
     case 'settings':
       lastTab = 'settings';

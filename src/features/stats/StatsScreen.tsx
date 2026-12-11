@@ -84,6 +84,15 @@ export function StatsScreen() {
         <GoalEditor year={year} goal={goal} />
       </section>
 
+      <a className="card row insights-link" href={href('/stats/insights')}>
+        <Icon name="sparkle" />
+        <div style={{ flex: 1 }}>
+          <div style={{ fontWeight: 600 }}>Your reading taste &amp; habits</div>
+          <div className="small muted">Favorite authors and shelves, how you rate, your pace, streaks and more</div>
+        </div>
+        <Icon name="chevron" />
+      </a>
+
       <section className="tiles" aria-label="Library totals">
         <a className="tile" href={href('/library')}>
           <div className="tile-value">{t.owned}</div>

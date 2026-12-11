@@ -36,3 +36,24 @@
 .chart-label { font-size: 0.6875rem; color: var(--color-text-muted); text-align: center; padding-top: 4px; }
 .chart-col.is-active .chart-label { color: var(--color-text); font-weight: 600; }
 .stats-table td, .stats-table th { padding: 4px 0; border-bottom: 1px solid var(--color-border); }
+
+/* Taste & Habits */
+.group-title { font-family: var(--font-heading); font-size: var(--text-xl); margin: 32px 0 -8px; }
+.insight-card { background: var(--color-accent-soft); }
+.insight-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.45; }
+.insight-list li::marker { color: var(--color-accent); }
+
+.rank-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rank-top { display: flex; justify-content: space-between; gap: 12px; font-size: var(--text-sm); }
+.rank-name { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.rank-name a { color: inherit; }
+.rank-value { flex: none; text-align: right; }
+.rank-track { height: 8px; border-radius: 999px; background: var(--color-surface-2); margin-top: 4px; overflow: hidden; }
+.rank-fill { height: 100%; border-radius: 999px; background: var(--color-accent); }
+
+.facts { margin: 0; display: grid; gap: 10px; }
+.fact { display: grid; gap: 2px; }
+.fact dt { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.fact dd { margin: 0; }
+.insights-link { text-decoration: none; color: inherit; background: var(--color-accent-soft); }
+.insights-link > svg:first-child { color: var(--color-accent-strong); }

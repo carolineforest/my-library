@@ -116,6 +116,10 @@ manifest colors (`vite.config.ts`) and theme-color / boot-error colors (`index.h
   Charts: `features/stats/BarChart.tsx` (single-series bars in `--color-accent`, tap for value, hidden table for
   screen readers). The accent/secondary pair is NOT color-blind-safe as a two-series pair, so don't use them
   to distinguish series in one chart.
+- Taste & Habits (`#/stats/insights`, linked from Stats): `features/stats/insights.ts` (`computeInsights`, pure + tested;
+  `insightSentences` writes plain-language observations with **bold**), screen `InsightsScreen.tsx`, `RankList.tsx`.
+  Uses read books from My Library + Reading Log (never To Buy); All time or one year. Streaks, shelf wait and unread
+  pile are always all-time. Shelves stand in for genres (no genre field is stored).
 - Reading goals: setting `goal:<year>`; editor in `features/stats/GoalEditor.tsx` (used by Stats and Settings).
 - Backup: `services/importExport/backup.ts`. JSON file `{format:'my-library-backup', version:1, data}`;
   uploaded covers are base64. Restore REPLACES everything (`repository.replaceAllData`). If the data model

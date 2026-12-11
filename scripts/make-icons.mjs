@@ -18,7 +18,7 @@ for (const [file, size, maskable] of sizes) {
   const body = svg.replace('rx="112"', 'rx="0"');
   const inner = maskable ? size * 0.8 : size;
   await page.setViewportSize({ width: size, height: size });
-  await page.setContent(`<html><body style="margin:0;background:#b4532a;display:grid;place-items:center;height:${size}px">
+  await page.setContent(`<html><body style="margin:0;background:#c98a9a;display:grid;place-items:center;height:${size}px">
     <div style="width:${inner}px;height:${inner}px">${body.replace('<svg ', `<svg width="${inner}" height="${inner}" `)}</div></body></html>`);
   await page.screenshot({ path: file, omitBackground: false });
   console.log('wrote', file);

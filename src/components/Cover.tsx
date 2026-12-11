@@ -5,8 +5,9 @@ import type { Book } from '../data/models';
 import { useCoverImageUrl } from '../data/hooks';
 import { joinAuthors } from '../utils/text';
 
-// Placeholder colors: muted cloth-binding tones that sit well with the theme.
-const CLOTH = ['#8c4a2f', '#3f6b5c', '#5b4a7a', '#7a5b2e', '#2f5470', '#7a3b4a', '#4f6b3a'];
+// Placeholder colors: muted cloth-binding tones that sit well with the theme
+// (dusty rose, mauve, sage, blue-grey, plum, mauve-rose, berry). Dark enough for white text.
+const CLOTH = ['#a05a6e', '#7d6488', '#5d7d6e', '#5f7189', '#7a4a62', '#8e6478', '#94506a'];
 
 function pickColor(text: string) {
   let h = 0;

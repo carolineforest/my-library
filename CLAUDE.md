@@ -57,9 +57,13 @@ src/
   could replace the storage later.
 
 ## Theme
-`src/theme/theme.css`: CSS variables for the palette (warm paper background, terracotta accent
-`--color-accent`, sage secondary `--color-secondary`), fonts (Fraunces headings, Inter body via Google
-Fonts in `index.html`), radii, shadows. Dark mode overrides are in the same file.
+`src/theme/theme.css`: CSS variables for the palette — soft feminine pinks, never bright: pale blush background
+(`--color-bg` #f9f0f0), dusty rose accent (`--color-accent` #9f5669), soft sage secondary (`--color-secondary` #52766a).
+Dark mode: deep plum background (#1d1619) with soft pink accent (#e9a5b5). Accent/secondary values were contrast-checked
+(≥4.5:1 for text on the background and white text on buttons); re-check if you change them. Fonts: Fraunces headings,
+Inter body (Google Fonts in `index.html`). Radii and shadows (rose-tinted) live there too. Placeholder cover colors are
+`CLOTH` in `components/Cover.tsx` (each ≥4.5:1 with white text). The icon (`public/favicon.svg`, background #c98a9a),
+manifest colors (`vite.config.ts`) and theme-color / boot-error colors (`index.html`) match the palette.
 
 ## Book lookup (src/services/bookLookup)
 - `index.ts` is the only entry point screens use: `lookupIsbn`, `searchBooks`, `findEditions`, `findCoverOptions`.

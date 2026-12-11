@@ -19,6 +19,7 @@ import { StatsScreen } from '../features/stats/StatsScreen';
 import { SettingsScreen } from '../features/settings/SettingsScreen';
 import { PersonScreen } from '../features/loans/PersonScreen';
 import { ReadingLogScreen } from '../features/readingLog/ReadingLogScreen';
+import { AssistantScreen } from '../features/assistant/AssistantScreen';
 import { parseList } from '../data/models';
 
 let lastTab: TabId = 'library';
@@ -59,7 +60,7 @@ export function App() {
       break;
     case 'add':
       screen = (
-        <AddBookScreen list={parseList(route.query.list)} mode={route.query.mode} isbn={route.query.isbn} />
+        <AddBookScreen list={parseList(route.query.list)} mode={route.query.mode} isbn={route.query.isbn} q={route.query.q} />
       );
       break;
     case 'import':
@@ -77,6 +78,9 @@ export function App() {
     case 'stats':
       lastTab = 'stats';
       screen = id === 'log' ? <ReadingLogScreen /> : <StatsScreen />;
+      break;
+    case 'assistant':
+      screen = <AssistantScreen />;
       break;
     case 'settings':
       lastTab = 'settings';

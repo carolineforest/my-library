@@ -17,7 +17,18 @@ import { SearchPanel } from './SearchPanel';
 
 type Mode = 'scan' | 'search' | 'manual';
 
-export function AddBookScreen({ list, mode: modeParam, isbn }: { list: BookList; mode?: string; isbn?: string }) {
+export function AddBookScreen({
+  list,
+  mode: modeParam,
+  isbn,
+  q,
+}: {
+  list: BookList;
+  mode?: string;
+  isbn?: string;
+  /** Search words to start with (used by the Book Assistant's "Add to To Buy"). */
+  q?: string;
+}) {
   // Reading Log books are often ebooks (no barcode), so that list starts on Search.
   const fallbackMode: Mode = list === 'readLog' ? 'search' : 'scan';
   const mode: Mode = modeParam === 'manual' || modeParam === 'search' || modeParam === 'scan' ? modeParam : fallbackMode;
@@ -69,7 +80,7 @@ export function AddBookScreen({ list, mode: modeParam, isbn }: { list: BookList;
           paused={Boolean(found || dialog)}
         />
       )}
-      {mode === 'search' && <SearchPanel onPick={setFound} />}
+      {mode === 'search' && <SearchPanel onPick={setFound} initialQuery={q} />}
       {mode === 'manual' && (
         <BookForm
           key={isbn}

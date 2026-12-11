@@ -4,6 +4,7 @@ import { href } from '../../app/router';
 import { Icon } from '../../components/Icon';
 import { BackupSection } from './BackupSection';
 import { ShelvesSection } from './ShelvesSection';
+import { AssistantSection } from './AssistantSection';
 import { GoalEditor } from '../stats/GoalEditor';
 import { useSetting } from '../../data/hooks';
 
@@ -41,6 +42,8 @@ export function SettingsScreen() {
       </section>
 
       <ShelvesSection />
+
+      <AssistantSection />
 
       <section className="card stack small" aria-labelledby="about-title">
         <h2 id="about-title" className="section-title">

@@ -67,5 +67,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['src/test/setup.ts'],
+    // The assistant server in /worker has its own tests (run in its own folder).
+    exclude: ['**/node_modules/**', 'worker/**'],
   },
 });

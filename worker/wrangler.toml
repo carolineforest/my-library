@@ -1,0 +1,10 @@
+# Cloudflare Worker that holds the AI key for the in-app Book Assistant.
+# Deployed by .github/workflows/assistant.yml. Secrets (ANTHROPIC_API_KEY, APP_PASSCODE)
+# come from GitHub repository secrets and are NEVER written in this file.
+name = "my-library-assistant"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Websites allowed to call this worker (the app, plus local testing).
+ALLOWED_ORIGINS = "https://carolineforest.github.io,http://localhost:5173,http://localhost:4173"

@@ -64,6 +64,9 @@ export function LibraryScreen({ params = {} }: { params?: Record<string, string>
       <header className="page-header">
         <h1>My Library</h1>
         {books && books.length > 0 && <ViewToggle view={view} onChange={setView} />}
+        <a className="icon-btn" href={href('/assistant')} aria-label="Book Assistant">
+          <Icon name="sparkle" />
+        </a>
         <a className="add-btn" href={href('/add?list=owned')} aria-label="Add a book">
           <Icon name="plus" />
         </a>

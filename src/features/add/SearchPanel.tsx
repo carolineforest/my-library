@@ -1,12 +1,12 @@
 // "Search" tab of Add a Book: type a title or author, see results with covers.
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { searchBooks, type FoundBook } from '../../services/bookLookup';
 import { Cover } from '../../components/Cover';
 import { Icon } from '../../components/Icon';
 import { joinAuthors } from '../../utils/text';
 
-export function SearchPanel({ onPick, initialQuery = '' }: { onPick: (found: FoundBook) => void; initialQuery?: string }) {
-  const [query, setQuery] = useState(initialQuery);
+export function SearchPanel({ onPick }: { onPick: (found: FoundBook) => void }) {
+  const [query, setQuery] = useState('');
   const [results, setResults] = useState<FoundBook[]>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -24,12 +24,6 @@ export function SearchPanel({ onPick, initialQuery = '' }: { onPick: (found: Fou
       setBusy(false);
     }
   }
-
-  // Arriving with words already filled in (from the Book Assistant): search right away.
-  useEffect(() => {
-    if (initialQuery) run();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <div className="stack">

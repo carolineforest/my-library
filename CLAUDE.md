@@ -16,8 +16,6 @@ for anything they must do on GitHub or their phone.
 - Hash routing (`#/book/123`) in `src/app/router.ts` so refreshes never 404 on GitHub Pages.
 - Few dependencies on purpose: react, react-dom, dexie, dexie-react-hooks (+ zxing for scanning).
   Ask the owner before adding anything large.
-- `worker/` is a SEPARATE small project (Cloudflare Worker for the Book Assistant) with its own package.json,
-  tests and deploy workflow. The app's tsconfig/vitest ignore it.
 
 ## Commands
 - `npm run dev` — local dev server
@@ -113,22 +111,6 @@ manifest colors (`vite.config.ts`) and theme-color / boot-error colors (`index.h
 - Goodreads import option `readDestination: 'owned' | 'readLog'` for read/currently-reading books.
 - Added without a Dexie version bump: `list` was already a stored, indexed string, so old data is unchanged.
 
-## Book Assistant (AI)
-- Screen `features/assistant/` (`#/assistant`, sparkle button on Library). Chat with Claude that reads screenshots,
-  searches/reads the web, and knows the owner's books (`services/assistant/librarySummary.ts`, can be turned off).
-- The AI key must never be in the app. `worker/` (Cloudflare Worker, `@anthropic-ai/sdk`) holds it:
-  `GET /health`, `POST /chat`. Checks an `X-Passcode` header (secret `APP_PASSCODE`) and CORS (`ALLOWED_ORIGINS`
-  in `worker/wrangler.toml`). Model `claude-opus-5-5`, effort medium, server-side refusal fallback,
-  tools: web_search (max 5), web_fetch (max 3), and `show_books` (custom; the app shows book cards with
-  "Add to To Buy" → `#/add?list=toBuy&mode=search&q=...`). The worker resumes `pause_turn` and adds the
-  `tool_result` for show_books before the next user message (`withToolResults`), always identically.
-- The app keeps the conversation in memory (`AssistantScreen` module variable, max 40 messages) and sends all of
-  it each turn, unchanged, plus a library snapshot taken at the chat's start (keeps prompt caching working).
-- Address + passcode + shareLibrary live in setting `assistant` (Settings → Book Assistant, "Save and test connection").
-- Deploy: `.github/workflows/assistant.yml` on changes to `worker/**` or run by hand. Needs repo secrets
-  `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ANTHROPIC_API_KEY`, `ASSISTANT_PASSCODE`; skips deploy without them.
-- Costs: Anthropic API is pay-as-you-go (owner sets a monthly limit in the Anthropic Console); Cloudflare free tier.
-
 ## Stats, backup, settings
 - Stats math: `features/stats/computeStats.ts` (a read counts in the year of its `finished` date; re-reads count).
   Charts: `features/stats/BarChart.tsx` (single-series bars in `--color-accent`, tap for value, hidden table for
@@ -170,4 +152,3 @@ manifest colors (`vite.config.ts`) and theme-color / boot-error colors (`index.h
 - [x] Phase 5: To Buy, editions, already-own warning, price links, PriceProvider, I Bought It
 - [x] Phase 6: Goodreads import
 - [x] Phase 7: stats, backup/export, polish
-- [x] Book Assistant (AI chat via Cloudflare Worker) — needs owner's one-time account setup

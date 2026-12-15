@@ -1,6 +1,6 @@
 // "Taste & Habits" number crunching (pure functions, tested in insights.test.ts).
 // Looks at every book I've read (My Library + Reading Log, never To Buy) and works out
-// favourite authors and shelves, how I rate, book length, publication era, format,
+// favourite genres, authors and shelves, how I rate, book length, publication era, format,
 // how fast I read, streaks, and how long books wait on my shelf.
 import type { Book } from '../../data/models';
 import { simplify } from '../../utils/text';
@@ -41,6 +41,11 @@ export interface Insights {
   topAuthors: RankRow[];
   favoriteAuthors: RankRow[];
   shelves: RankRow[];
+  genres: RankRow[];
+  /** Genres with 2+ rated books, best average first. */
+  favoriteGenres: RankRow[];
+  /** Read books that have no genre yet (not looked up, or nothing found). */
+  withoutGenre: number;
   lengths: Bucket[];
   avgPages?: number;
   longest?: Book;
@@ -194,6 +199,12 @@ export function computeInsights(books: Book[], year?: number, now = new Date()):
     .sort((a, b) => b.avgRating! - a.avgRating! || b.rated - a.rated || a.name.localeCompare(b.name))
     .slice(0, 3);
   const shelves = rank(groupBy(distinct, (b) => b.tags)).sort(byBooksThenRating).slice(0, 8);
+  const allGenres = rank(groupBy(distinct, (b) => b.genres ?? []));
+  const genres = [...allGenres].sort(byBooksThenRating).slice(0, 8);
+  const favoriteGenres = allGenres
+    .filter((g) => g.rated >= 2 && g.avgRating !== undefined)
+    .sort((a, b) => b.avgRating! - a.avgRating! || b.rated - a.rated || a.name.localeCompare(b.name))
+    .slice(0, 3);
 
   // Length
   const withPages = distinct.filter((b) => b.pageCount && b.pageCount > 0);
@@ -254,6 +265,9 @@ export function computeInsights(books: Book[], year?: number, now = new Date()):
     topAuthors,
     favoriteAuthors,
     shelves,
+    genres,
+    favoriteGenres,
+    withoutGenre: distinct.filter((b) => !b.genres?.length).length,
     lengths,
     avgPages: avgPages === undefined ? undefined : Math.round(avgPages),
     longest: byPages.at(-1),
@@ -280,8 +294,20 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 /** A few plain-language observations. **Words** in double stars are shown in bold. */
 export function insightSentences(ins: Insights): string[] {
   const out: string[] = [];
+  const genre = ins.genres[0];
   const shelf = ins.shelves[0];
-  if (shelf && shelf.books >= 2) {
+  if (genre && genre.books >= 2) {
+    out.push(
+      `Your favorite genre is **${genre.name}** (${plural(genre.books, 'book')})` +
+        (genre.avgRating ? `, and you rate it ${genre.avgRating}★ on average.` : '.'),
+    );
+    const second = ins.genres[1];
+    if (second && second.books >= 2) out.push(`After that comes **${second.name}** (${plural(second.books, 'book')}).`);
+    const best = ins.favoriteGenres[0];
+    if (best && best.name !== genre.name && best.avgRating! - (genre.avgRating ?? 0) >= 0.3) {
+      out.push(`You rate **${best.name}** highest: ${best.avgRating}★ on average.`);
+    }
+  } else if (shelf && shelf.books >= 2) {
     out.push(
       `**${shelf.name}** is your most-read shelf (${plural(shelf.books, 'book')})` +
         (shelf.avgRating ? `, and you rate it ${shelf.avgRating}★ on average.` : '.'),

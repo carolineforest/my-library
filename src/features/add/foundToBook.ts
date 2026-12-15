@@ -3,6 +3,7 @@ import type { BookList, NewBook } from '../../data/models';
 import type { FoundBook } from '../../services/bookLookup';
 import { newRead } from '../../data/reading';
 import { today } from '../../utils/dates';
+import { genresFromSubjects } from '../../services/genres/fromSubjects';
 
 export function foundToNewBook(f: FoundBook, list: BookList): NewBook {
   return {
@@ -25,6 +26,8 @@ export function foundToNewBook(f: FoundBook, list: BookList): NewBook {
     openLibraryWorkKey: f.openLibraryWorkKey,
     openLibraryEditionKey: f.openLibraryEditionKey,
     googleVolumeId: f.googleVolumeId,
+    // Only set when the catalog sent subjects, so "Find genres" can still try later.
+    ...(f.subjects ? { genres: genresFromSubjects(f.subjects) } : {}),
   };
 }
 

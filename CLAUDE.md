@@ -41,7 +41,7 @@ src/
   (`LIST_LABELS` / `LIST_HOME` / `parseList` in models.ts). My Library (`owned`) = PHYSICAL books only. Title, authors[], isbn13/isbn10,
   publisher, year, pageCount, format, description, `coverUrl` (current online cover),
   `originalCoverUrl` (for Reset Cover), `customCoverId` (uploaded photo in `covers` table),
-  location, tags[], status (`none|want|reading|read`), rating 1–5, notes,
+  location, tags[], `genres?` (from `GENRES`; missing = not looked up yet, [] = none found), status (`none|want|reading|read`), rating 1–5, notes,
   `reads[]` ({started, finished} — one per read-through), Open Library/Google ids, dateAdded, updatedAt.
 - **Loan**: bookId, person, personKey (normalized name), lentDate, returnedDate (missing = still out).
   "On loan" is derived from loans with no returnedDate; it is NOT stored on the book.
@@ -83,8 +83,10 @@ manifest colors (`vite.config.ts`) and theme-color / boot-error colors (`index.h
   (`#/loans` current, `#/loans/people`), PersonScreen (`#/loans/person/<personKey>`), people.ts (grouping).
 - A book can only have one open loan (enforced in `repository.lendBook`).
 
-## To Buy & prices
-- To Buy books are `Book` records with `list: 'toBuy'` (same table). Default format Paperback.
+## Wish List (internally "toBuy") & prices
+- Shown to the owner as **Wish List** (`LIST_LABELS.toBuy`). It is NOT a tab: a "Wish List" button at the top of
+  My Library opens `#/tobuy` (`features/toBuy/ToBuyScreen.tsx`). Internal names (`toBuy`, `/tobuy`) are unchanged.
+- Wish List books are `Book` records with `list: 'toBuy'` (same table). Default format Paperback.
 - Book page for To Buy shows `features/toBuy/ToBuyActions` (I Bought It, Compare Prices, Other Editions)
   and a "You already own this" notice (`useOwnedMatches`).
 - "I Bought It" = `repository.markBought` (list → owned, status → Want to Read), then `BoughtSheet` asks location/tags.
@@ -111,6 +113,19 @@ manifest colors (`vite.config.ts`) and theme-color / boot-error colors (`index.h
 - Goodreads import option `readDestination: 'owned' | 'readLog'` for read/currently-reading books.
 - Added without a Dexie version bump: `list` was already a stored, indexed string, so old data is unchanged.
 
+## Genres (services/genres)
+- `fromSubjects.ts` maps Open Library subjects / Google categories to `GENRES` (ordered regex rules, tested).
+- New books get genres when the catalog sent subjects (`foundToNewBook`). `findGenres.ts` looks one saved book up;
+  `fillGenres.ts` fills every book with `genres === undefined` (3 at a time) from the "Find genres online" button
+  in Taste & Habits. Owner can change genres on the Edit page (`components/GenrePicker.tsx`); only saved if touched.
+- Added without a Dexie version bump (optional, unindexed field). CSV export has a Genres column.
+
+## Read tab
+- Bottom tabs: Library, Read, Loans, Stats, Settings. `#/read` (`features/read/ReadScreen.tsx`): every finished
+  read (My Library + Reading Log) as a list with covers, grouped by finish year (sticky year headers), re-reads
+  shown again in their year, undated "Read" books under "No date". Year drop-down sets `#/read?year=2025`.
+  Grouping is `readHistory.ts` (pure, tested). The active tab has a soft pill behind its icon.
+
 ## Stats, backup, settings
 - Stats math: `features/stats/computeStats.ts` (a read counts in the year of its `finished` date; re-reads count).
   Charts: `features/stats/BarChart.tsx` (single-series bars in `--color-accent`, tap for value, hidden table for
@@ -118,8 +133,8 @@ manifest colors (`vite.config.ts`) and theme-color / boot-error colors (`index.h
   to distinguish series in one chart.
 - Taste & Habits (`#/stats/insights`, linked from Stats): `features/stats/insights.ts` (`computeInsights`, pure + tested;
   `insightSentences` writes plain-language observations with **bold**), screen `InsightsScreen.tsx`, `RankList.tsx`.
-  Uses read books from My Library + Reading Log (never To Buy); All time or one year. Streaks, shelf wait and unread
-  pile are always all-time. Shelves stand in for genres (no genre field is stored).
+  Uses read books from My Library + Reading Log (never Wish List); All time or one year. Streaks, shelf wait and unread
+  pile are always all-time. Favorite genres card (+ Find genres online); sentences use genres, or shelves if none.
 - Reading goals: setting `goal:<year>`; editor in `features/stats/GoalEditor.tsx` (used by Stats and Settings).
 - Backup: `services/importExport/backup.ts`. JSON file `{format:'my-library-backup', version:1, data}`;
   uploaded covers are base64. Restore REPLACES everything (`repository.replaceAllData`). If the data model

@@ -135,7 +135,10 @@ img { display: block; max-width: 100%; }
   font-weight: 500;
 }
 .tab svg { width: 26px; height: 26px; }
-.tab[aria-current='page'] { color: var(--color-accent); }
+.tab[aria-current='page'] { color: var(--color-accent-strong); font-weight: 700; }
+/* A soft pill behind the current tab's icon makes it easy to see where I am. */
+.tab svg { padding: 2px 12px; border-radius: 999px; box-sizing: content-box; }
+.tab[aria-current='page'] svg { background: var(--color-accent-soft); }
 
 /* ---------- Buttons ---------- */
 
@@ -448,6 +451,12 @@ img { display: block; max-width: 100%; }
   box-shadow: var(--shadow-card);
 }
 .card + .card { margin-top: 12px; }
+
+/* "Wish List" button at the top of My Library */
+.wish-link { text-decoration: none; color: inherit; margin-bottom: 14px; padding: 12px 14px; gap: 10px; }
+.wish-link > svg { width: 22px; height: 22px; flex: none; color: var(--color-text-muted); }
+.wish-link > svg:first-child { color: var(--color-accent); }
+.wish-link-text { flex: 1; font-weight: 600; }
 
 .notice {
   display: flex;

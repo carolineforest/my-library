@@ -70,7 +70,7 @@ export function BookDetailScreen({ id }: { id?: string }) {
           <h1>{book.title}</h1>
           {book.authors.length > 0 && <p className="book-authors">{joinAuthors(book.authors)}</p>}
           <div className="row-wrap">
-            {book.list === 'toBuy' && <span className="badge badge-accent">To Buy</span>}
+            {book.list === 'toBuy' && <span className="badge badge-accent">Wish List</span>}
             {book.list === 'readLog' && <span className="badge badge-accent">Reading Log</span>}
             {book.list !== 'owned' && <span className="badge">{book.format}</span>}
             {tracksReading && book.status !== 'none' && (
@@ -179,6 +179,8 @@ export function BookDetailScreen({ id }: { id?: string }) {
           {book.pageCount && (<><dt>Pages</dt><dd>{book.pageCount}</dd></>)}
           <dt>Format</dt>
           <dd>{book.format}</dd>
+          <dt>Genre</dt>
+          <dd>{book.genres?.length ? book.genres.join(', ') : <a href={href('/edit/' + book.id)}>Not set</a>}</dd>
           <dt>Added</dt>
           <dd>{formatDate(book.dateAdded)}</dd>
         </dl>

@@ -18,6 +18,7 @@ interface Volume {
     pageCount?: number;
     industryIdentifiers?: { type: string; identifier: string }[];
     imageLinks?: { thumbnail?: string; smallThumbnail?: string };
+    categories?: string[];
   };
 }
 
@@ -44,6 +45,7 @@ export function volumeToFound(v: Volume): FoundBook | undefined {
     description: i.description?.replace(/<[^>]+>/g, ''),
     coverUrl: googleCover(i.imageLinks?.thumbnail ?? i.imageLinks?.smallThumbnail),
     googleVolumeId: v.id,
+    subjects: i.categories,
   };
 }
 

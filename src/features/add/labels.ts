@@ -1,15 +1,15 @@
-// Wording for the Add screens, per list (My Library, To Buy, Reading Log).
+// Wording for the Add screens, per list (My Library, Wish List, Reading Log).
 import type { BookList } from '../../data/models';
 
 export const ADD_TITLE: Record<BookList, string> = {
   owned: 'Add a Book',
-  toBuy: 'Add to To Buy',
+  toBuy: 'Add to Wish List',
   readLog: 'Log a Book I Read',
 };
 
 export const ADD_BUTTON: Record<BookList, string> = {
   owned: 'Add to My Library',
-  toBuy: 'Add to To Buy',
+  toBuy: 'Add to Wish List',
   readLog: 'Add to Reading Log',
 };
 

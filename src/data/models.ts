@@ -4,7 +4,7 @@
 /**
  * Which list a book lives on:
  * - owned:   My Library, the PHYSICAL books I own.
- * - toBuy:   books I want to buy.
+ * - toBuy:   books I want to buy (shown as the "Wish List").
  * - readLog: books I read but don't own physically (ebooks, audiobooks,
  *            borrowed books). They count in Stats but never appear in My Library.
  */
@@ -12,7 +12,7 @@ export type BookList = 'owned' | 'toBuy' | 'readLog';
 
 export const LIST_LABELS: Record<BookList, string> = {
   owned: 'My Library',
-  toBuy: 'To Buy',
+  toBuy: 'Wish List',
   readLog: 'Reading Log',
 };
 
@@ -36,6 +36,33 @@ export const READING_STATUS_LABELS: Record<ReadingStatus, string> = {
   reading: 'Currently Reading',
   read: 'Read',
 };
+
+/** The genres the app knows. Online subjects are matched to these (services/genres). */
+export const GENRES = [
+  'Fantasy',
+  'Science Fiction',
+  'Romance',
+  'Mystery & Thriller',
+  'Horror',
+  'Historical Fiction',
+  'Literary Fiction',
+  'Classics',
+  'Young Adult',
+  "Children's",
+  'Graphic Novels & Comics',
+  'Poetry',
+  'Biography & Memoir',
+  'History',
+  'True Crime',
+  'Science & Nature',
+  'Self-Help',
+  'Business & Money',
+  'Philosophy & Religion',
+  'Travel',
+  'Cooking',
+  'Art & Design',
+  'Humor',
+] as const;
 
 export const FORMATS = [
   'Paperback',
@@ -79,6 +106,12 @@ export interface Book {
   location?: string;
   /** Shelves / tags, e.g. ["Fiction", "Signed"]. */
   tags: string[];
+  /**
+   * Genres from the GENRES list, e.g. ["Fantasy"]. Filled in from the online catalogs or picked by hand.
+   * Missing = not looked up yet; [] = looked up, nothing found (I can still pick one).
+   * Added later without a database upgrade: it's an optional, unindexed field.
+   */
+  genres?: string[];
 
   status: ReadingStatus;
   /** 1-5 stars, or undefined for no rating. */

@@ -9,11 +9,11 @@ const read = (finished: string, started?: string) => ({ id: finished + (started 
 const made = (input: Parameters<typeof buildBook>[0] & { dateAdded?: string }) => ({ ...buildBook(input), ...(input.dateAdded ? { dateAdded: input.dateAdded } : {}) });
 
 const books = [
-  made({ title: 'Circe', authors: ['Madeline Miller'], list: 'owned', tags: ['Fantasy', 'Myths'], rating: 5, pageCount: 400, year: 2018,
+  made({ title: 'Circe', authors: ['Madeline Miller'], list: 'owned', tags: ['Fantasy', 'Myths'], genres: ['Fantasy'], rating: 5, pageCount: 400, year: 2018,
     status: 'read', dateAdded: '2025-01-01T10:00:00Z', reads: [read('2025-01-20', '2025-01-10'), read('2026-05-10', '2026-05-01')] }),
-  made({ title: 'Song of Achilles', authors: ['Madeline Miller'], list: 'owned', tags: ['Fantasy'], rating: 5, pageCount: 380, year: 2011,
+  made({ title: 'Song of Achilles', authors: ['Madeline Miller'], list: 'owned', tags: ['Fantasy'], genres: ['Fantasy', 'Historical Fiction'], rating: 5, pageCount: 380, year: 2011,
     status: 'read', dateAdded: '2025-03-01T10:00:00Z', reads: [read('2026-04-05', '2026-03-31')] }),
-  made({ title: 'Short One', authors: ['A. Writer'], list: 'readLog', format: 'Ebook', tags: ['Fantasy'], rating: 3, pageCount: 150, year: 1950,
+  made({ title: 'Short One', authors: ['A. Writer'], list: 'readLog', format: 'Ebook', tags: ['Fantasy'], genres: ['Romance'], rating: 3, pageCount: 150, year: 1950,
     status: 'read', reads: [read('2026-06-02', '2026-06-01')] }),
   made({ title: 'Old Import', authors: ['B. Author'], list: 'owned', status: 'read', rating: 4, reads: [] }),
   made({ title: 'Waiting', authors: ['C. Author'], list: 'owned', status: 'want', dateAdded: '2024-02-01T10:00:00Z' }),
@@ -35,6 +35,9 @@ describe('computeInsights', () => {
     expect(all.favoriteAuthors.map((a) => a.name)).toEqual(['Madeline Miller']);
     expect(all.shelves[0]).toMatchObject({ name: 'Fantasy', books: 3, avgRating: 4.3 });
     expect(all.avgRating).toBe(4.3);
+    expect(all.genres[0]).toMatchObject({ name: 'Fantasy', books: 2, avgRating: 5 });
+    expect(all.favoriteGenres.map((g) => g.name)).toEqual(['Fantasy']);
+    expect(all.withoutGenre).toBe(1);
     expect(all.ratingCounts).toEqual([0, 0, 1, 1, 2]);
   });
 
@@ -70,7 +73,10 @@ describe('computeInsights', () => {
 
   it('describes the results in plain words', () => {
     const text = insightSentences(all).join(' ');
-    expect(text).toContain('**Fantasy** is your most-read shelf (3 books), and you rate it 4.3★ on average.');
+    expect(text).toContain('Your favorite genre is **Fantasy** (2 books), and you rate it 5★ on average.');
+    // Without genres, the most-read shelf is used instead.
+    const noGenres = computeInsights(books.map((b) => ({ ...b, genres: undefined })), undefined, NOW);
+    expect(insightSentences(noGenres).join(' ')).toContain('**Fantasy** is your most-read shelf (3 books), and you rate it 4.3★ on average.');
     expect(text).toContain('**Madeline Miller**');
     expect(text).toContain('generous rater');
     expect(text).toContain('ebooks or audiobooks');

@@ -2,11 +2,11 @@
 import { Icon, type IconName } from '../components/Icon';
 import { href } from './router';
 
-export type TabId = 'library' | 'tobuy' | 'loans' | 'stats' | 'settings';
+export type TabId = 'library' | 'read' | 'loans' | 'stats' | 'settings';
 
 const TABS: { id: TabId; label: string; icon: IconName }[] = [
   { id: 'library', label: 'Library', icon: 'library' },
-  { id: 'tobuy', label: 'To Buy', icon: 'bag' },
+  { id: 'read', label: 'Read', icon: 'bookCheck' },
   { id: 'loans', label: 'Loans', icon: 'loan' },
   { id: 'stats', label: 'Stats', icon: 'stats' },
   { id: 'settings', label: 'Settings', icon: 'settings' },

@@ -1,4 +1,4 @@
-// "Taste & Habits" (#/stats/insights): what my reading says about me. Favourite authors
+// "Taste & Habits" (#/stats/insights): what my reading says about me. Favourite genres, authors
 // and shelves, how I rate, book length and era, how fast I read, streaks and my unread pile.
 // Uses every book I've read (My Library + Reading Log). The math is in insights.ts.
 import { useState, type ReactNode } from 'react';
@@ -9,6 +9,7 @@ import { Icon } from '../../components/Icon';
 import { formatDate } from '../../utils/dates';
 import { BarChart } from './BarChart';
 import { RankList } from './RankList';
+import { FindGenres } from './FindGenres';
 import { perYear } from './computeStats';
 import { computeInsights, insightSentences, type Bucket } from './insights';
 import './stats.css';
@@ -126,6 +127,23 @@ export function InsightsScreen() {
           </section>
 
           <h2 className="group-title">Your taste</h2>
+
+          <section className="card stack">
+            <h3 className="section-title">Favorite genres</h3>
+            {ins.genres.length > 0 ? (
+              <>
+                <RankList rows={ins.genres} />
+                {ins.favoriteGenres.length > 0 && (
+                  <p className="small muted">
+                    Highest rated (2+ rated books): {ins.favoriteGenres.map((g) => `${g.name} ${g.avgRating}★`).join(' · ')}
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="small muted">No genres yet.</p>
+            )}
+            <FindGenres books={books} />
+          </section>
 
           {ins.topAuthors.length > 0 && (
             <section className="card">

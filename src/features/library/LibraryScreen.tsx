@@ -34,6 +34,7 @@ function initialQuery(params: Record<string, string>): LibraryQuery {
 
 export function LibraryScreen({ params = {} }: { params?: Record<string, string> }) {
   const books = useBooks('owned');
+  const wishList = useBooks('toBuy');
   const loans = useActiveLoanMap();
   const tags = useTags();
   const locations = useLocations();
@@ -68,6 +69,13 @@ export function LibraryScreen({ params = {} }: { params?: Record<string, string>
           <Icon name="plus" />
         </a>
       </header>
+
+      <a className="card row wish-link" href={href('/tobuy')}>
+        <Icon name="heart" />
+        <span className="wish-link-text">Wish List</span>
+        {wishList && wishList.length > 0 && <span className="muted small">{wishList.length} {wishList.length === 1 ? 'book' : 'books'}</span>}
+        <Icon name="chevron" />
+      </a>
 
       <BackupReminder />
 

@@ -5,6 +5,7 @@ import { FORMATS, type Book, type BookFormat } from '../../data/models';
 import { useLocations, useTags } from '../../data/hooks';
 import { SuggestInput } from '../../components/SuggestInput';
 import { TagPicker } from '../../components/TagPicker';
+import { GenrePicker } from '../../components/GenrePicker';
 import { Cover } from '../../components/Cover';
 import { Icon } from '../../components/Icon';
 import { joinAuthors, splitAuthors } from '../../utils/text';
@@ -41,6 +42,9 @@ export function BookForm({ initial = {}, allowCoverUpload, showShelving = true, 
   const [description, setDescription] = useState(initial.description ?? '');
   const [location, setLocation] = useState(initial.location ?? '');
   const [tags, setTags] = useState<string[]>(initial.tags ?? []);
+  // Only saved if I change it, so an untouched book can still get genres looked up online.
+  const [genres, setGenres] = useState<string[]>(initial.genres ?? []);
+  const [genresTouched, setGenresTouched] = useState(false);
   const [coverFile, setCoverFile] = useState<Blob>();
   const [coverPreview, setCoverPreview] = useState<string>();
   const [removeCustom, setRemoveCustom] = useState(false);
@@ -85,6 +89,7 @@ export function BookForm({ initial = {}, allowCoverUpload, showShelving = true, 
           format,
           description: description.trim() || undefined,
           ...(showShelving ? { location: location.trim() || undefined, tags } : {}),
+          ...(genresTouched ? { genres } : {}),
         },
         coverFile,
         removeCustomCover: removeCustom,
@@ -167,6 +172,14 @@ export function BookForm({ initial = {}, allowCoverUpload, showShelving = true, 
         </label>
         <textarea id="desc" className="textarea" value={description} onChange={(e) => setDescription(e.target.value)} />
       </div>
+
+      <GenrePicker
+        value={genres}
+        onChange={(g) => {
+          setGenres(g);
+          setGenresTouched(true);
+        }}
+      />
 
       {showShelving && (
         <>

@@ -1,0 +1,19 @@
+/* "Read" tab: year sections with a header that stays at the top while scrolling. */
+.read-year + .read-year { margin-top: 20px; }
+.read-year-title {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -16px 4px;
+  padding: calc(env(safe-area-inset-top) + 8px) 16px 8px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+}
+.read-year-count { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500; color: var(--color-text-muted); }
+.read-date { margin-top: 4px; font-size: var(--text-xs); }

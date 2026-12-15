@@ -18,4 +18,6 @@ export interface FoundBook {
   openLibraryWorkKey?: string;
   openLibraryEditionKey?: string;
   googleVolumeId?: string;
+  /** Subjects (Open Library) or categories (Google), used to work out genres. */
+  subjects?: string[];
 }

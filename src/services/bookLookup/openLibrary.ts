@@ -20,9 +20,10 @@ interface SearchDoc {
   number_of_pages_median?: number;
   publisher?: string[];
   cover_edition_key?: string;
+  subject?: string[];
 }
 
-const SEARCH_FIELDS = 'key,title,author_name,first_publish_year,isbn,cover_i,number_of_pages_median,publisher,cover_edition_key';
+const SEARCH_FIELDS = 'key,title,author_name,first_publish_year,isbn,cover_i,number_of_pages_median,publisher,cover_edition_key,subject';
 
 export function docToFound(d: SearchDoc): FoundBook {
   const isbn13 = d.isbn?.find((i) => i.length === 13 && (i.startsWith('978') || i.startsWith('979')));
@@ -39,6 +40,7 @@ export function docToFound(d: SearchDoc): FoundBook {
     coverUrl: d.cover_i ? olCoverById(d.cover_i) : undefined,
     openLibraryWorkKey: d.key,
     openLibraryEditionKey: d.cover_edition_key ? `/books/${d.cover_edition_key}` : undefined,
+    subjects: d.subject,
   };
 }
 
@@ -112,9 +114,7 @@ export async function lookupOpenLibraryIsbn(isbn: string): Promise<FoundBook | u
       ),
     ),
     workKey
-      ? getJson<{ description?: string | { value: string }; authors?: { author: { key: string } }[]; covers?: number[] }>(
-          `${OL}${workKey}.json`,
-        ).catch(() => undefined)
+      ? getOpenLibraryWork(workKey).catch(() => undefined)
       : undefined,
   ]);
   let names = authorNames.filter(Boolean);
@@ -128,11 +128,23 @@ export async function lookupOpenLibraryIsbn(isbn: string): Promise<FoundBook | u
   }
   const found = editionToFound(edition, names);
   found.description ??= textOf(work?.description);
+  found.subjects = work?.subjects;
   if (!found.coverUrl) {
     const workCover = work?.covers?.find((c) => c > 0);
     found.coverUrl = workCover ? olCoverById(workCover) : olCoverByIsbn(isbn);
   }
   return found;
+}
+
+interface OLWork {
+  description?: string | { value: string };
+  authors?: { author: { key: string } }[];
+  covers?: number[];
+  subjects?: string[];
+}
+
+export function getOpenLibraryWork(workKey: string): Promise<OLWork> {
+  return getJson<OLWork>(`${OL}${workKey}.json`);
 }
 
 /** All editions of a work (different formats, publishers, years). */

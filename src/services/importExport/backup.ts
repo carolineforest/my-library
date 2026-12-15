@@ -75,7 +75,7 @@ export function booksToCsv(books: Book[], loans: Loan[]): string {
   const openLoan = new Map(loans.filter((l) => !l.returnedDate).map((l) => [l.bookId, l]));
   const header = [
     'List', 'Title', 'Authors', 'ISBN13', 'ISBN10', 'Publisher', 'Year', 'Pages', 'Format', 'Status', 'Rating',
-    'Date Read', 'Times Read', 'Location', 'Shelves', 'On Loan To', 'Lent Date', 'Notes', 'Date Added',
+    'Date Read', 'Times Read', 'Location', 'Shelves', 'Genres', 'On Loan To', 'Lent Date', 'Notes', 'Date Added',
   ];
   const rows = books.map((b) => {
     const loan = openLoan.get(b.id);
@@ -83,7 +83,7 @@ export function booksToCsv(books: Book[], loans: Loan[]): string {
       LIST_LABELS[b.list],
       b.title, b.authors.join('; '), b.isbn13, b.isbn10, b.publisher, b.year, b.pageCount, b.format,
       b.status === 'none' ? '' : b.status, b.rating, lastFinished(b), b.reads.filter((r) => r.finished).length || '',
-      b.location, b.tags.join('; '), loan?.person, loan?.lentDate, b.notes, b.dateAdded.slice(0, 10),
+      b.location, b.tags.join('; '), (b.genres ?? []).join('; '), loan?.person, loan?.lentDate, b.notes, b.dateAdded.slice(0, 10),
     ];
   });
   return '﻿' + toCsv([header, ...rows]); // ﻿ helps Excel read accents correctly

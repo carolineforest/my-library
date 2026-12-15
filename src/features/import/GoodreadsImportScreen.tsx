@@ -108,7 +108,7 @@ export function GoodreadsImportScreen() {
         <div className="card stack" role="status">
           <h2>Import complete</h2>
           <p>
-            Added <strong>{summary.owned}</strong> to My Library, <strong>{summary.toBuy}</strong> to To Buy
+            Added <strong>{summary.owned}</strong> to My Library, <strong>{summary.toBuy}</strong> to your Wish List
             {summary.readLog > 0 && (
               <>
                 {' '}
@@ -126,7 +126,7 @@ export function GoodreadsImportScreen() {
             </a>
             {summary.toBuy > 0 && (
               <a className="btn" href={href('/tobuy')}>
-                See To Buy
+                See Wish List
               </a>
             )}
             {summary.readLog > 0 && (
@@ -202,7 +202,7 @@ export function GoodreadsImportScreen() {
               <span className="field-label">Books on your “to-read” shelf go to</span>
               <div className="segmented" role="group" aria-label="Destination for to-read books">
                 <button type="button" aria-pressed={opts.toReadDestination === 'toBuy'} onClick={() => setOpts({ ...opts, toReadDestination: 'toBuy' })}>
-                  To Buy
+                  Wish List
                 </button>
                 <button type="button" aria-pressed={opts.toReadDestination === 'owned'} onClick={() => setOpts({ ...opts, toReadDestination: 'owned' })}>
                   My Library
@@ -210,7 +210,7 @@ export function GoodreadsImportScreen() {
               </div>
               <p className="field-hint">
                 {opts.toReadDestination === 'toBuy'
-                  ? 'They go on your To Buy list.'
+                  ? 'They go on your Wish List.'
                   : 'They go into My Library marked “Want to Read”.'}
               </p>
             </div>
@@ -247,7 +247,7 @@ export function GoodreadsImportScreen() {
                       <div className="book-row-sub">{joinAuthors(r.authors)}</div>
                       <div className="row-wrap" style={{ marginTop: 4 }}>
                         {dupes.has(r.rowId) && <span className="badge badge-warn">Already in app</span>}
-                        <span className="badge">{dest === 'toBuy' ? '→ To Buy' : dest === 'readLog' ? '→ Reading Log' : '→ Library'}</span>
+                        <span className="badge">{dest === 'toBuy' ? '→ Wish List' : dest === 'readLog' ? '→ Reading Log' : '→ Library'}</span>
                         <span className="badge">{r.exclusiveShelf}</span>
                       </div>
                     </div>

@@ -20,6 +20,7 @@ import { SettingsScreen } from '../features/settings/SettingsScreen';
 import { PersonScreen } from '../features/loans/PersonScreen';
 import { ReadingLogScreen } from '../features/readingLog/ReadingLogScreen';
 import { InsightsScreen } from '../features/stats/InsightsScreen';
+import { ReadScreen } from '../features/read/ReadScreen';
 import { parseList } from '../data/models';
 
 let lastTab: TabId = 'library';
@@ -67,8 +68,12 @@ export function App() {
       lastTab = 'settings';
       screen = <GoodreadsImportScreen />;
       break;
+    case 'read':
+      lastTab = 'read';
+      screen = <ReadScreen year={route.query.year} />;
+      break;
     case 'tobuy':
-      lastTab = 'tobuy';
+      lastTab = 'library';
       screen = <ToBuyScreen />;
       break;
     case 'loans':
